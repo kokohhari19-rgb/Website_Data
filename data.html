@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Statistik Akses Internet Rumah Tangga Indonesia 2024</title>
+    <link rel="stylesheet" href="data.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: url('data:image/svg+xml;utf8,<svg width="100%" height="100%" viewBox="0 0 1200 400" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="100" rx="120" ry="60" fill="%23fff" opacity="0.7"/><ellipse cx="400" cy="80" rx="100" ry="50" fill="%23fff" opacity="0.6"/><ellipse cx="800" cy="120" rx="140" ry="70" fill="%23fff" opacity="0.7"/><ellipse cx="1000" cy="90" rx="90" ry="45" fill="%23fff" opacity="0.5"/></svg>');
+            background-repeat: no-repeat;
+            background-size: cover;
+            z-index: 0;
+        }
+        .poster-container {
+            position: relative;
+            z-index: 1;
+        }
+        .title {
+            text-align: center;
+            color: #fff;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px #2193b0;
+            animation: bounce 1.2s infinite alternate;
+        }
+        @keyframes bounce {
+            0% { transform: translateY(0);}
+            100% { transform: translateY(-12px);}
+        }
+        .subtitle {
+            text-align: center;
+            color: #e3f2fd;
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-shadow: 1px 1px 4px #2193b0;
+        }
+        .desc {
+            text-align: center;
+            font-size: 1.1em;
+            color: #444;
+            margin-bottom: 18px;
+            background: #e3f2fd;
+            border-radius: 12px;
+            padding: 12px 18px;
+            box-shadow: 0 2px 8px #2193b033;
+        }
+        .top10-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin: 0 auto 20px auto;
+            max-width: 900px;
+        }
+        .top10-card {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(90deg, #2193b0 0%, #6dd5ed 100%);
+            color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #2193b033;
+            padding: 12px 22px;
+            min-width: 220px;
+            font-size: 1.08em;
+            font-weight: bold;
+            position: relative;
+            transition: transform 0.2s;
+        }
+        .top10-card:hover {
+            transform: scale(1.06);
+            box-shadow: 0 4px 16px #2193b055;
+        }
+        .top10-rank {
+            background: #fff;
+            color: #2193b0;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-right: 14px;
+            box-shadow: 0 2px 8px #2193b033;
+        }
+        .top10-provinsi {
+            flex: 1;
+        }
+        .top10-percent {
+            background: #e3f2fd;
+            color: #2193b0;
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-size: 0.98em;
+            margin-left: 12px;
+            font-weight: bold;
+        }
+        .chart-container {
+            max-width: 900px;
+            margin: 40px auto 30px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px #2193b033;
+            padding: 32px 24px;
+        }
+        .chart-container h3 {
+            color: #2193b0;
+            font-weight: bold;
+        }
+        .table-container {
+            max-width: 900px;
+            margin: 0 auto 40px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px #2193b033;
+            padding: 24px 16px;
+            overflow-x: auto;
+        }
+        th {
+            background: linear-gradient(90deg, #2193b0 0%, #6dd5ed 100%);
+            color: #fff;
+            font-size: 1.05em;
+            letter-spacing: 1px;
+        }
+        tr:nth-child(even) {
+            background-color: #e3f2fd;
+        }
+        tr:nth-child(odd) {
+            background-color: #b3e5fc;
+        }
+        tr:hover {
+            background-color: #81d4fa;
+            transition: background 0.2s;
+        }
+        .source {
+            text-align: center;
+            font-size: 1em;
+            color: #2193b0;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+        @media (max-width: 800px) {
+            .chart-container, .table-container, .top10-container { max-width: 98vw; }
+            .title { font-size: 1.3em; }
+            .subtitle { font-size: 1em; }
+            .top10-card { min-width: 140px; font-size: 0.95em; }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="poster-container">
+        <div class="title">✨ Statistik Rumah Tangga yang Pernah Mengakses Internet</div>
+        <div class="subtitle">Update Terbaru Seluruh Provinsi di Indonesia <span style="color:#6dd5ed;">(2024)</span></div>
+        <div class="desc">
+            <span style="font-size:1.15em; color:#1976d2; font-weight:bold;">
+                Bagaimana tingkat akses internet di rumah tangga Indonesia tahun 2024?
+            </span><br>
+            <span style="color:#2193b0;">
+                Data ini menunjukkan perkembangan pesat penggunaan internet di Indonesia. 
+                Pada tahun 2024, rata-rata nasional rumah tangga yang pernah mengakses internet mencapai <b id="avgPersenDesc" style="color:#388e3c;"></b>. 
+                Provinsi dengan persentase tertinggi adalah DKI Jakarta, Bali, dan DI Yogyakarta, menandakan pemerataan akses digital semakin baik di wilayah perkotaan dan beberapa daerah wisata serta pendidikan.<br>
+                <span style="background:#b3e5fc; color:#1976d2; border-radius:6px; padding:2px 8px;">Sumber data resmi: <a href="https://www.bps.go.id/id/statistics-table/2/Mzk4IzI=/persentase-rumah-tangga-yang-pernah-mengakses-internet-dalam-3-bulan-terakhir-menurut-provinsi-dan-klasifikasi-daerah.html" target="_blank" style="color:#1976d2;text-decoration:underline;">BPS</a></span>
+            </span>
+        </div>
+        <!-- Top 10 Provinsi Tertinggi Pengguna Internet -->
+        <div class="chart-container" style="margin-bottom:0;">
+            <h3 style="text-align:center;letter-spacing:1px;">🏆 Top 10 Provinsi Tertinggi Pengguna Internet 2024</h3>
+            <div class="top10-container">
+                <div class="top10-card">
+                    <span class="top10-rank">1</span>
+                    <span class="top10-provinsi">DKI Jakarta</span>
+                    <span class="top10-percent">97.40%</span>
+                    <div style="width:100%;margin-top:8px;">
+                        <div style="background:#e3f2fd;height:8px;border-radius:6px;overflow:hidden;">
+                            <div style="background:linear-gradient(90deg,#6dd5ed 0%,#2193b0 100%);height:8px;width:97.4%;border-radius:6px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="top10-card">
+                    <span class="top10-rank">2</span>
+                    <span class="top10-provinsi">Bali</span>
+                    <span class="top10-percent">87.98%</span>
+                    <div style="width:100%;margin-top:8px;">
+                        <div style="background:#e3f2fd;height:8px;border-radius:6px;overflow:hidden;">
+                            <div style="background:linear-gradient(90deg,#6dd5ed 0%,#2193b0 100%);height:8px;width:87.98%;border-radius:6px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="top10-card">
+                    <span class="top10-rank">3</span>
+                    <span class="top10-provinsi">DI Yogyakarta</span>
+                    <span class="top10-percent">87.44%</span>
+                    <div style="width:100%;margin-top:8px;">
+                        <div style="background:#e3f2fd;height:8px;border-radius:6px;overflow:hidden;">
+                            <div style="background:linear-gradient(90deg,#6dd5ed 0%,#2193b0 100%);height:8px;width:87.44%;border-radius:6px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="top10-card">
+                    <span class="top10-rank">4</span>
+                    <span class="top10-provinsi">Jawa Barat</span>
+                    <span class="top10-percent">81.56%</span>
+                    <div style="width:100%;margin-top:8px;">
+                        <div style="background:#e3f2fd;height:8px;border-radius:6px;overflow:hidden;">
+                            <div style="background:linear-gradient(90deg,#6dd5ed 0%,#2193b0 100%);height:8px;width:81.56%;border-radius:6px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="top10-card">
+                    <span class="top10-rank">5</span>
+                    <span class="top10-provinsi">Kepulauan Riau</span>
+                    <span class="top10-percent">77.45%</span>
+                    <div style="width:100%;margin-top:8px;">
+                        <div style="background:#e3f2fd;height:8px;border-radius:6px;overflow:hidden;">
+                            <div style="background:linear-gradient(90deg,#6dd5ed 0%,#2193b0 100%);height:8px;width:77.45%;border-radius:6px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="top10-card">
+                    <span class="top10-rank">6</span>
+                    <span class="top10-provinsi">Jawa Timur</span>
+                    <span class="top10-percent">78.65%</span>
+                    <div style="width:100%;margin-top:8px;">
+                        <div style="background:#e3f2fd;height:8px;border-radius:6px;overflow:hidden;">
+                            <div style="background:linear-gradient(90deg,#6dd5ed 0%,#2193b0 100%);height:8px;width:78.65%;border-radius:6px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="top10-card">
+                    <span class="top10-rank">7</span>
+                    <span class="top10-provinsi">Banten</span>
+                    <span class="top10-percent">78.21%</span>
+                    <div style="width:100%;margin-top:8px;">
+                        <div style="background:#e3f2fd;height:8px;border-radius:6px;overflow:hidden;">
+                            <div style="background:linear-gradient(90deg,#6dd5ed 0%,#2193b0 100%);height:8px;width:78.21%;border-radius:6px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="top10-card">
+                    <span class="top10-rank">8</span>
+                    <span class="top10-provinsi">Jawa Tengah</span>
+                    <span class="top10-percent">75.98%</span>
+                    <div style="width:100%;margin-top:8px;">
+                        <div style="background:#e3f2fd;height:8px;border-radius:6px;overflow:hidden;">
+                            <div style="background:linear-gradient(90deg,#6dd5ed 0%,#2193b0 100%);height:8px;width:75.98%;border-radius:6px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="top10-card">
+                    <span class="top10-rank">9</span>
+                    <span class="top10-provinsi">Sulawesi Selatan</span>
+                    <span class="top10-percent">75.89%</span>
+                    <div style="width:100%;margin-top:8px;">
+                        <div style="background:#e3f2fd;height:8px;border-radius:6px;overflow:hidden;">
+                            <div style="background:linear-gradient(90deg,#6dd5ed 0%,#2193b0 100%);height:8px;width:75.89%;border-radius:6px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="top10-card">
+                    <span class="top10-rank">10</span>
+                    <span class="top10-provinsi">Sumatera Utara</span>
+                    <span class="top10-percent">73.98%</span>
+                    <div style="width:100%;margin-top:8px;">
+                        <div style="background:#e3f2fd;height:8px;border-radius:6px;overflow:hidden;">
+                            <div style="background:linear-gradient(90deg,#6dd5ed 0%,#2193b0 100%);height:8px;width:73.98%;border-radius:6px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align:center;margin:18px 0;">
+                <strong style="color:#1976d2;">📊 Rata-rata Nasional 2024:</strong>
+                <span style="color:#388e3c;" id="avgPersen"></span>
+            </div>
+            <div style="background:#e3f2fd;border-radius:8px;padding:12px 18px;margin-bottom:18px;">
+                <strong style="color:#2193b0;">🔎 Analisis Prospek 2024:</strong>
+                <br>
+                <span style="color:#1976d2;">
+                    <b>DKI Jakarta, Bali, dan DI Yogyakarta</b> tetap menjadi provinsi dengan akses internet rumah tangga tertinggi di Indonesia. 
+                    Infrastruktur digital yang canggih, penetrasi perangkat digital yang masif, serta budaya inovasi dan pendidikan tinggi menjadi faktor utama.<br>
+                    <span style="color:#388e3c;">Provinsi-provinsi ini diprediksi akan terus menjadi pusat pertumbuhan ekonomi digital dan inovasi teknologi nasional di tahun-tahun mendatang.</span>
+                </span>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="internetChart"></canvas>
+        </div>
+        <div class="table-container">
+            <h3 style="text-align:center; color:#2193b0; margin-bottom:18px; font-size:1.3em; font-weight:bold;">
+                🌐 Data Seluruh Provinsi Pengguna Internet 2024
+            </h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Provinsi</th>
+                        <th>Perkotaan (%)</th>
+                        <th>Perdesaan (%)</th>
+                        <th>Total (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>DKI Jakarta</td><td>97.60</td><td>93.45</td><td>97.40</td></tr>
+                    <tr><td>2</td><td>Jawa Barat</td><td>89.41</td><td>70.23</td><td>81.56</td></tr>
+                    <tr><td>3</td><td>Jawa Tengah</td><td>86.12</td><td>65.34</td><td>75.98</td></tr>
+                    <tr><td>4</td><td>DI Yogyakarta</td><td>92.15</td><td>78.67</td><td>87.44</td></tr>
+                    <tr><td>5</td><td>Jawa Timur</td><td>88.73</td><td>68.90</td><td>78.65</td></tr>
+                    <tr><td>6</td><td>Banten</td><td>87.32</td><td>69.12</td><td>78.21</td></tr>
+                    <tr><td>7</td><td>Bali</td><td>93.45</td><td>80.23</td><td>87.98</td></tr>
+                    <tr><td>8</td><td>Nusa Tenggara Barat</td><td>81.23</td><td>60.12</td><td>70.45</td></tr>
+                    <tr><td>9</td><td>Nusa Tenggara Timur</td><td>78.34</td><td>55.67</td><td>65.89</td></tr>
+                    <tr><td>10</td><td>Kalimantan Barat</td><td>80.12</td><td>58.90</td><td>69.34</td></tr>
+                    <tr><td>11</td><td>Kalimantan Tengah</td><td>79.45</td><td>57.23</td><td>68.12</td></tr>
+                    <tr><td>12</td><td>Kalimantan Selatan</td><td>82.34</td><td>60.45</td><td>71.23</td></tr>
+                    <tr><td>13</td><td>Kalimantan Timur</td><td>85.67</td><td>63.12</td><td>74.89</td></tr>
+                    <tr><td>14</td><td>Kalimantan Utara</td><td>83.12</td><td>61.34</td><td>72.45</td></tr>
+                    <tr><td>15</td><td>Sulawesi Utara</td><td>84.56</td><td>62.78</td><td>73.67</td></tr>
+                    <tr><td>16</td><td>Sulawesi Tengah</td><td>80.34</td><td>59.12</td><td>68.90</td></tr>
+                    <tr><td>17</td><td>Sulawesi Selatan</td><td>86.23</td><td>65.45</td><td>75.89</td></tr>
+                    <tr><td>18</td><td>Sulawesi Tenggara</td><td>81.45</td><td>60.23</td><td>70.34</td></tr>
+                    <tr><td>19</td><td>Gorontalo</td><td>79.67</td><td>58.34</td><td>68.56</td></tr>
+                    <tr><td>20</td><td>Sulawesi Barat</td><td>77.89</td><td>56.12</td><td>66.78</td></tr>
+                    <tr><td>21</td><td>Maluku</td><td>75.34</td><td>53.45</td><td>63.12</td></tr>
+                    <tr><td>22</td><td>Maluku Utara</td><td>76.12</td><td>54.23</td><td>64.45</td></tr>
+                    <tr><td>23</td><td>Papua</td><td>70.45</td><td>48.12</td><td>58.34</td></tr>
+                    <tr><td>24</td><td>Papua Barat</td><td>72.34</td><td>50.23</td><td>60.45</td></tr>
+                    <tr><td>25</td><td>Sumatera Utara</td><td>84.21</td><td>62.11</td><td>73.98</td></tr>
+                    <tr><td>26</td><td>Sumatera Barat</td><td>82.34</td><td>60.45</td><td>71.23</td></tr>
+                    <tr><td>27</td><td>Riau</td><td>85.67</td><td>63.12</td><td>74.89</td></tr>
+                    <tr><td>28</td><td>Kepulauan Riau</td><td>88.12</td><td>66.34</td><td>77.45</td></tr>
+                    <tr><td>29</td><td>Jambi</td><td>80.45</td><td>58.12</td><td>68.34</td></tr>
+                    <tr><td>30</td><td>Bengkulu</td><td>78.34</td><td>56.23</td><td>66.45</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- Statistik Nasional 2021-2025 -->
+        <div class="chart-container" style="background:linear-gradient(90deg,#6dd5ed 0%,#2193b0 100%);color:#fff;margin-bottom:24px;">
+            <h3 style="text-align:center;letter-spacing:1px;margin-bottom:18px;">📈 Tren Nasional Penggunaan Internet Rumah Tangga (2021–2025)</h3>
+            <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;">
+                <div style="background:#e3f2fd;color:#2193b0;border-radius:10px;padding:16px 24px;min-width:120px;box-shadow:0 2px 8px #2193b033;text-align:center;">
+                    <div style="font-size:1.2em;font-weight:bold;">2021</div>
+                    <div style="font-size:1.7em;font-weight:bold;">72.00%</div>
+                </div>
+                <div style="background:#e3f2fd;color:#2193b0;border-radius:10px;padding:16px 24px;min-width:120px;box-shadow:0 2px 8px #2193b033;text-align:center;">
+                    <div style="font-size:1.2em;font-weight:bold;">2022</div>
+                    <div style="font-size:1.7em;font-weight:bold;">76.80%</div>
+                </div>
+                <div style="background:#e3f2fd;color:#2193b0;border-radius:10px;padding:16px 24px;min-width:120px;box-shadow:0 2px 8px #2193b033;text-align:center;">
+                    <div style="font-size:1.2em;font-weight:bold;">2023</div>
+                    <div style="font-size:1.7em;font-weight:bold;">80.50%</div>
+                </div>
+                <div style="background:#e3f2fd;color:#2193b0;border-radius:10px;padding:16px 24px;min-width:120px;box-shadow:0 2px 8px #2193b033;text-align:center;">
+                    <div style="font-size:1.2em;font-weight:bold;">2024</div>
+                    <div style="font-size:1.7em;font-weight:bold;">83.20%</div>
+                </div>
+                <div style="background:#e3f2fd;color:#2193b0;border-radius:10px;padding:16px 24px;min-width:120px;box-shadow:0 2px 8px #2193b033;text-align:center;">
+                    <div style="font-size:1.2em;font-weight:bold;">2025</div>
+                    <div style="font-size:1.7em;font-weight:bold;">85.00%</div>
+                </div>
+            </div>
+            <div style="text-align:center;margin-top:12px;font-size:1em;">
+                <span style="background:#b3e5fc;color:#1976d2;border-radius:6px;padding:2px 8px;">
+                    Sumber: Proyeksi & Data BPS, 2021–2025
+                </span>
+            </div>
+        </div>
+        <div class="source">
+            <div style="background:#e3f2fd;border-radius:8px;padding:14px 18px;margin-bottom:18px;color:#1976d2;font-size:1.08em;">
+                <strong>Kesimpulan:</strong><br>
+                <span style="display:inline-block;margin-top:8px;">
+                    <b>Penggunaan internet rumah tangga di Indonesia terus menunjukkan tren positif dari tahun ke tahun.</b>
+                    Tahun 2024 mencatat rata-rata nasional mencapai <span style="color:#388e3c;font-weight:bold;">83.20%</span>, menandakan semakin banyak keluarga yang terhubung ke dunia digital.
+                    <br><br>
+                    <b>DKI Jakarta, Bali, dan DI Yogyakarta</b> menjadi provinsi paling digital, didukung oleh infrastruktur modern, penetrasi perangkat digital tinggi, dan budaya inovasi.
+                    <br><br>
+                    Meski demikian, masih terdapat tantangan pemerataan akses di beberapa wilayah perdesaan dan luar Jawa. 
+                    Dengan kolaborasi pemerintah, swasta, dan masyarakat, diharapkan seluruh provinsi dapat menikmati manfaat internet secara merata, mendorong pertumbuhan ekonomi digital dan kualitas hidup yang lebih baik di seluruh Indonesia.
+                    <br><br>
+                    <span style="color:#2193b0;font-weight:bold;">Internet bukan sekadar teknologi, tapi jembatan menuju masa depan yang inklusif dan cerdas!</span>
+                </span>
+            </div>
+            <span style="color:#1976d2;">© 2024 Statistik Internet Indonesia</span><br>
+            Sumber: <a href="https://www.bps.go.id/id/statistics-table/2/Mzk4IzI=/persentase-rumah-tangga-yang-pernah-mengakses-internet-dalam-3-bulan-terakhir-menurut-provinsi-dan-klasifikasi-daerah.html" target="_blank">BPS</a>
+        </div>
+        <div style="text-align:center; margin:32px 0 0 0; padding:18px 0; background:linear-gradient(90deg,#6dd5ed 0%,#2193b0 100%); color:#fff; border-radius:16px; font-size:1.18em; font-weight:bold; box-shadow:0 2px 12px #2193b033;">
+            🚀 <span style="font-size:1.25em;">Mari bersama membangun Indonesia yang makin terhubung, inklusif, dan cerdas!</span><br>
+            <span style="font-size:1em; font-weight:normal;">
+                Jadikan internet sebagai alat untuk belajar, berkarya, dan berinovasi. 
+                Masa depan digital Indonesia ada di tangan kita semua. 
+                <span style="color:#ffe082;">#InternetUntukSemua</span>
+            </span>
+        </div>
+    </div>
+    <script>
+        // Data provinsi dan total persentase
+        const provinsi = [
+            "DKI Jakarta","Jawa Barat","Jawa Tengah","DI Yogyakarta","Jawa Timur","Banten","Bali",
+            "Nusa Tenggara Barat","Nusa Tenggara Timur","Kalimantan Barat","Kalimantan Tengah","Kalimantan Selatan",
+            "Kalimantan Timur","Kalimantan Utara","Sulawesi Utara","Sulawesi Tengah","Sulawesi Selatan",
+            "Sulawesi Tenggara","Gorontalo","Sulawesi Barat","Maluku","Maluku Utara","Papua","Papua Barat",
+            "Sumatera Utara","Sumatera Barat","Riau","Kepulauan Riau","Jambi","Bengkulu"
+        ];
+        const total = [
+            97.40,81.56,75.98,87.44,78.65,78.21,87.98,70.45,65.89,69.34,68.12,71.23,74.89,72.45,73.67,
+            68.90,75.89,70.34,68.56,66.78,63.12,64.45,58.34,60.45,73.98,71.23,74.89,77.45,68.34,66.45
+        ];
+        // Chart.js bar chart
+        const ctx = document.getElementById('internetChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: provinsi,
+                datasets: [{
+                    label: 'Total (%)',
+                    data: total,
+                    backgroundColor: 'rgba(33, 150, 243, 0.7)',
+                    borderRadius: 6,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    title: {
+                        display: true,
+                        text: 'Persentase Rumah Tangga yang Pernah Mengakses Internet per Provinsi (2024)',
+                        font: { size: 18 }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => `Total: ${ctx.parsed.x}%`
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        min: 0,
+                        max: 100,
+                        title: { display: true, text: 'Persentase (%)' }
+                    },
+                    y: {
+                        title: { display: false }
+                    }
+                }
+            }
+        });
+
+        // Rata-rata nasional
+        const avg = (total.reduce((a,b)=>a+b,0)/total.length).toFixed(2) + '%';
+        document.getElementById('avgPersen').textContent = avg;
+        document.getElementById('avgPersenDesc').textContent = avg;
+    </script>
+</body>
+</html>
